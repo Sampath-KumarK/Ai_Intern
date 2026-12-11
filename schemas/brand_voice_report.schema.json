@@ -1,0 +1,197 @@
+{
+  "$defs": {
+    "ModelMetadata": {
+      "description": "Execution metadata for auditability and reproducibility.",
+      "properties": {
+        "backend": {
+          "enum": [
+            "local",
+            "llm",
+            "fallback"
+          ],
+          "title": "Backend",
+          "type": "string"
+        },
+        "model_name": {
+          "title": "Model Name",
+          "type": "string"
+        },
+        "temperature": {
+          "maximum": 2.0,
+          "minimum": 0.0,
+          "title": "Temperature",
+          "type": "number"
+        },
+        "prompt_version": {
+          "title": "Prompt Version",
+          "type": "string"
+        },
+        "prompt_sha256": {
+          "title": "Prompt Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "backend",
+        "model_name",
+        "temperature",
+        "prompt_version",
+        "prompt_sha256"
+      ],
+      "title": "ModelMetadata",
+      "type": "object"
+    },
+    "Violation": {
+      "description": "Individual style guide violation anchored to an exact excerpt.",
+      "properties": {
+        "rule_id": {
+          "minLength": 1,
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "rule_title": {
+          "minLength": 1,
+          "title": "Rule Title",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "excerpt": {
+          "description": "Exact substring from source copy.",
+          "minLength": 1,
+          "title": "Excerpt",
+          "type": "string"
+        },
+        "explanation": {
+          "minLength": 1,
+          "title": "Explanation",
+          "type": "string"
+        },
+        "suggested_revision": {
+          "minLength": 1,
+          "title": "Suggested Revision",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "rule_id",
+        "rule_title",
+        "severity",
+        "excerpt",
+        "explanation",
+        "suggested_revision",
+        "confidence"
+      ],
+      "title": "Violation",
+      "type": "object"
+    }
+  },
+  "description": "Structured output contract returned by all backends and error paths.",
+  "properties": {
+    "status": {
+      "enum": [
+        "ok",
+        "uncertain",
+        "rejected",
+        "error"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "overall_verdict": {
+      "enum": [
+        "compliant",
+        "needs_revision",
+        "uncertain",
+        "rejected"
+      ],
+      "title": "Overall Verdict",
+      "type": "string"
+    },
+    "brand_name": {
+      "title": "Brand Name",
+      "type": "string"
+    },
+    "confidence": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "uncertainty_reasons": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Uncertainty Reasons",
+      "type": "array"
+    },
+    "violations": {
+      "items": {
+        "$ref": "#/$defs/Violation"
+      },
+      "title": "Violations",
+      "type": "array"
+    },
+    "suggested_full_revision": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Suggested Full Revision"
+    },
+    "injection_detected": {
+      "default": false,
+      "title": "Injection Detected",
+      "type": "boolean"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    },
+    "error": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Error"
+    },
+    "model_info": {
+      "$ref": "#/$defs/ModelMetadata"
+    }
+  },
+  "required": [
+    "status",
+    "overall_verdict",
+    "brand_name",
+    "confidence",
+    "model_info"
+  ],
+  "title": "BrandVoiceReport",
+  "type": "object"
+}

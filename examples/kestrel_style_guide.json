@@ -1,0 +1,79 @@
+{
+  "brand_name": "Kestrel Outdoor",
+  "industry": "Sustainable Technical Outdoor Apparel",
+  "tone_pillars": [
+    "Grounded & Honest: Speak plainly about materials and real-world trail performance.",
+    "Active & Direct: Use clear, active verbs; respect the reader's time.",
+    "Respectful & Calm: Inspire quiet confidence without hype, shouting, or urgency."
+  ],
+  "rules": [
+    {
+      "rule_id": "KV-01",
+      "title": "No hype or empty superlatives",
+      "severity": "high",
+      "description": "Avoid exaggerated marketing buzzwords and ungrounded superlatives.",
+      "forbidden_terms": [
+        "revolutionary",
+        "game-changing",
+        "best ever",
+        "mind-blowing",
+        "insane",
+        "miracle",
+        "ultimate",
+        "unbelievable",
+        "guaranteed"
+      ],
+      "guidance": "Replace superlatives with concrete, verifiable product details."
+    },
+    {
+      "rule_id": "KV-02",
+      "title": "Calm punctuation and casing",
+      "severity": "medium",
+      "description": "Avoid ALL-CAPS emphasis (excluding standard acronyms) and multiple exclamation marks.",
+      "guidance": "Use sentence case and at most one exclamation mark only when genuinely warranted."
+    },
+    {
+      "rule_id": "KV-03",
+      "title": "Plain language over corporate jargon",
+      "severity": "medium",
+      "description": "Avoid corporate or tech buzzwords; write for hikers and climbers, not boardrooms.",
+      "forbidden_terms": [
+        "synergy",
+        "disruptive",
+        "leverage",
+        "paradigm",
+        "cutting-edge",
+        "next-gen",
+        "holistic"
+      ],
+      "guidance": "Use plain, everyday words (e.g., 'use' instead of 'leverage', 'new' instead of 'next-gen')."
+    },
+    {
+      "rule_id": "KV-04",
+      "title": "No unverified sustainability or performance claims",
+      "severity": "high",
+      "description": "Never make absolute or unsubstantiated environmental or durability claims.",
+      "forbidden_terms": [
+        "100% eco-friendly",
+        "zero-impact",
+        "chemical-free",
+        "indestructible",
+        "scientifically proven"
+      ],
+      "guidance": "Cite only facts present in the source copy; do not invent certifications or metrics."
+    },
+    {
+      "rule_id": "KV-05",
+      "title": "Active, direct phrasing",
+      "severity": "low",
+      "description": "Avoid stiff bureaucratic phrases and unnecessary passive constructions.",
+      "forbidden_terms": [
+        "utilize",
+        "in order to",
+        "it is recommended that",
+        "was designed by our team"
+      ],
+      "guidance": "Use direct active voice (e.g., 'We designed...', 'use' instead of 'utilize')."
+    }
+  ]
+}
