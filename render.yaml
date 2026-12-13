@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: brand-voice-checker
+    runtime: python
+    plan: free
+    buildCommand: python -m pip install -r requirements.txt && python -m pip install -e .
+    startCommand: uvicorn brand_voice_checker.api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8

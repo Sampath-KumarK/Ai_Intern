@@ -155,3 +155,16 @@ def test_api_endpoint_and_schema() -> None:
     assert res.status_code == 200
     parsed = BrandVoiceReport.model_validate(res.json())
     assert parsed.overall_verdict == "compliant"
+
+
+def test_web_ui_has_examples_and_accessible_report() -> None:
+    """The browser demo exposes sample inputs and an announced structured report."""
+    client = TestClient(app)
+
+    res = client.get("/")
+
+    assert res.status_code == 200
+    assert "Try flagged example" in res.text
+    assert "Try compliant example" in res.text
+    assert 'aria-live="polite"' in res.text
+    assert 'href="/api/schema"' in res.text

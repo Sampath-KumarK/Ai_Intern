@@ -16,11 +16,12 @@ A standalone Generative AI prototype built for **Assessment GAI-042** for a fict
 ## Quickstart
 
 ```bash
-# 1. Install dependencies
-pip install -r requirements.txt
+# 1. Install dependencies and the project package
+python -m pip install -r requirements.txt
+python -m pip install -e .
 
 # 2. Run the 5 acceptance checks + unit tests
-pytest -v
+python -m pytest -v
 
 # 3. Run via CLI (using built-in Kestrel Outdoor style guide)
 python -m brand_voice_checker check --copy-file examples/sample_copy_violations.txt
@@ -30,13 +31,28 @@ python -m brand_voice_checker serve --port 8000
 # Open http://127.0.0.1:8000 in your browser
 ```
 
+The web form, API docs, and output schema are available at `/`, `/docs`, and `/api/schema`. The default local engine works without credentials or network access. The optional LLM backend needs an OpenAI-compatible service configured with environment variables described in `src/brand_voice_checker/llm_client.py`.
+
+## Public deployment (Render)
+
+The repository includes a Render Blueprint in `render.yaml`. To publish the prototype:
+
+1. Push this repository to GitHub.
+2. In Render, choose **New → Blueprint**, connect the GitHub repository, and approve the Blueprint.
+3. Wait for the `brand-voice-checker` web service to finish deploying. No API key is required for the local engine.
+4. Open the public `onrender.com` URL and verify the home page, `/health`, `/docs`, and a sample check. The service is configured to run its health check at `/health`.
+
+Render's free service may sleep when idle; its first request after inactivity can take longer. The submission URL is the public service URL shown by Render, not a local address or an unpublished preview. Do not mark the project as deployed until that URL has been tested without signing in.
+
 ## Project Structure
 
 ```text
 brand-voice-checker/
 ├── docs/
 │   ├── IMPLEMENTATION_NOTES.md
-│   └── Brand_Voice_Checker_Presentation.pptx
+│   ├── Brand_Voice_Checker_Presentation.pptx
+│   ├── prototype-violations.png
+│   └── prototype-compliant.png
 ├── examples/
 │   ├── kestrel_style_guide.json
 │   ├── sample_copy_violations.txt
@@ -59,5 +75,6 @@ brand-voice-checker/
 │   └── test_acceptance.py
 ├── .gitignore
 ├── pyproject.toml
+├── render.yaml
 └── requirements.txt
 ```

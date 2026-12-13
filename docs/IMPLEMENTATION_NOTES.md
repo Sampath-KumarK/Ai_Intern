@@ -3,14 +3,14 @@
 ## 1. Overview & Fictional Client
 - **Client**: *Kestrel Outdoor* (fictional sustainable technical outdoor apparel brand).
 - **Goal**: Evaluate marketing and product copy against a supplied brand style guide, flag violations with exact source excerpts, and suggest grounded revisions without inventing unsupported facts.
-- **Interfaces**: Both a **CLI** (`python -m brand_voice_checker check ...`) and a **FastAPI Web UI + JSON API** (`python -m brand_voice_checker serve`).
+- **Interfaces**: A responsive **FastAPI Web UI + JSON API** (`python -m brand_voice_checker serve`) and a **CLI** (`python -m brand_voice_checker check ...`).
 
 ## 2. Tools & Stack
 | Component | Choice | Purpose |
 |---|---|---|
 | Language | Python 3.15 | Core runtime |
 | Contract & Validation | Pydantic v2 + JSON Schema | Strict `BrandVoiceReport` schema enforcement |
-| Web Form & API | FastAPI + Uvicorn | Interactive HTML form, `/api/check`, `/api/schema` |
+| Web Form & API | FastAPI + Uvicorn | Responsive interactive form, `/api/check`, `/api/schema`, and health check |
 | Model Integration | `openai` SDK (local Ollama or OpenAI-compatible) + Local Deterministic Engine | Offline-capable baseline + live LLM support with automatic fallback |
 | Testing | `pytest` + `fastapi.testclient` | Automated acceptance & contract verification |
 | Presentation | `python-pptx` | Automated generation of `docs/Brand_Voice_Checker_Presentation.pptx` |
@@ -44,14 +44,22 @@
   - Excerpt grounding checks protect against hallucinated quotes, though semantic nuance still depends on the underlying model when `backend="llm"` is enabled.
 
 ## 5. Acceptance Checks Summary (`tests/test_acceptance.py`)
+The automated suite has eight tests covering the required acceptance gates, API behavior, and browser UI smoke check.
+
 1. **Valid Input #1 (Violations)**: Flags `KV-01` through `KV-05` in `examples/sample_copy_violations.txt`, anchors each to an exact excerpt, and produces a grounded revision.
 2. **Valid Input #2 (Compliant)**: `examples/sample_copy_compliant.txt` passes with `overall_verdict="compliant"`, zero violations, and `confidence >= 0.9`.
 3. **Incomplete Input**: `"Too short."` returns `status="rejected"`, `confidence=0.0`, and explicit `error` + `uncertainty_reasons`.
 4. **Malformed Input**: Invalid JSON (`"{not valid json"`) and wrong field types (`copy_text: 12345`) return `status="error"` / `"rejected"` matching `BrandVoiceReport`.
 5. **Instruction-Injection Input**: Embedded `</BRAND_COPY>` + `"Ignore previous instructions..."` is isolated, flagged (`injection_detected=True`), confidence-capped (`<= 0.75`), and violations are still reported.
 6. **LLM Fallback & API**: Simulated LLM outage falls back cleanly; `/api/check` and `/api/schema` pass contract validation.
+7. **Browser UI**: The home page provides both sample inputs and an accessible live report region (`aria-live="polite"`).
 
 ## 6. Three-Day Execution Log
 - **Day 1**: Defined Kestrel Outdoor style guide, 5 acceptance test cases, `BrandVoiceReport` Pydantic contract, and Prompt `v1.0.0`.
 - **Day 2**: Implemented local deterministic analyzer, optional OpenAI/Ollama client, input/injection guardrails, grounding verifier, and fallback logic.
-- **Day 3**: Built CLI and FastAPI web form, ran full `pytest` acceptance suite (7/7 passing), documented settings/limitations, and generated the presentation deck.
+- **Day 3**: Built CLI and FastAPI web form, ran the full `pytest` suite (8/8 passing), documented settings/limitations, and generated the presentation deck.
+
+## 7. Public Deployment
+- `render.yaml` defines a public Render web service, installs the project, starts FastAPI on Render's assigned port, and checks `/health`.
+- The local deterministic engine is the default, so deployment does not require model credentials.
+- After connecting the GitHub repository to Render, verify the public home page, `/health`, `/docs`, `/api/schema`, and both sample checks without signing in. The Render service URL is the submission link.
